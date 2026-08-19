@@ -1,9 +1,0 @@
-[33m933d6a9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m HEAD@{0}: pull origin main --rebase (finish): returning to refs/heads/main
-[33m933d6a9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m HEAD@{1}: pull origin main --rebase (pick): Update project files
-[33m690bc5e[m[33m ([m[1;31morigin/backend[m[33m)[m HEAD@{2}: pull origin main --rebase (start): checkout 690bc5eeac85cfd340e9e99e3ae68dbfaf50da25
-[33m63ee5b8[m HEAD@{3}: commit: Update project files
-[33me14d86c[m HEAD@{4}: commit (amend): Merge frontend and backend historical tracks updated features
-[33m690bc5e[m[33m ([m[1;31morigin/backend[m[33m)[m HEAD@{5}: merge origin/frontend: Merge made by the 'ort' strategy.
-[33m9e5c3fc[m HEAD@{6}: checkout: moving from main to main
-[33m9e5c3fc[m HEAD@{7}: Branch: renamed refs/heads/master to refs/heads/main
-[33m9e5c3fc[m HEAD@{9}: commit (initial): Deploy: Spring Boot core engine setup
