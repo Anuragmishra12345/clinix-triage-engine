@@ -25,10 +25,8 @@ public interface MedicalCaseRepository extends JpaRepository<MedicalCase, Long> 
 
     List<MedicalCase> findByAssignedDoctorUserEmailAndStatusNot(String email, CaseState status);
 
-    // 🌟 FIXED: Added missing pipeline query for active cases (Anything NOT Completed)
     List<MedicalCase> findByPatientUserEmailAndStatusNotOrderByCreatedAtDesc(String email, CaseState status);
 
-    // 🌟 FIXED: Added missing history query for completed cases
     List<MedicalCase> findByPatientUserEmailAndStatusOrderByCreatedAtDesc(String email, CaseState status);
 
     @Query("SELECT mc FROM MedicalCase mc LEFT JOIN FETCH mc.assignedDoctor ad LEFT JOIN FETCH ad.user")

@@ -2,6 +2,7 @@ package com.anurag.clinix.controller;
 
 import com.anurag.clinix.model.AuditLog;
 import com.anurag.clinix.model.MedicalCase;
+import com.anurag.clinix.repository.AuditEventRepository;
 import com.anurag.clinix.repository.AuditLogRepository;
 import com.anurag.clinix.service.MedicalCaseService;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +20,8 @@ public class AdminController {
 
     private final com.anurag.clinix.repository.AuditEventRepository auditRepository;
     @Autowired
-    private AuditLogRepository auditLogRepository;
-    private MedicalCaseService caseService;
+    private final AuditLogRepository auditLogRepository;
+    private final MedicalCaseService caseService;
 
     @GetMapping("/audit-trail")
     @PreAuthorize("hasRole('ADMIN')")
@@ -29,9 +30,8 @@ public class AdminController {
     }
 
     @GetMapping("/audit-logs")
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')") // Hardlocked to admin roles
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<AuditLog>> getAllSystemLogs() {
-        // Fetches logs sorted by the latest timestamp so recent actions appear first
         List<AuditLog> logs = auditLogRepository.findAll(org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "timestamp"));
         return ResponseEntity.ok(logs);
     }

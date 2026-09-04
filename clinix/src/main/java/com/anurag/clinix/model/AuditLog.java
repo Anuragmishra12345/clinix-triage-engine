@@ -13,11 +13,10 @@ public class AuditLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String actorEmail;
-    private String actionType; // e.g., "VIEW_RECORD", "DOWNLOAD_PDF"
+    private String actionType;
     private Long targetedCaseId;
     private LocalDateTime timestamp;
 
-    public AuditLog() {}
     public AuditLog(String actorEmail, String actionType, Long targetedCaseId) {
         this.actorEmail = actorEmail;
         this.actionType = actionType;

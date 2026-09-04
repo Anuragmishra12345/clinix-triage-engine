@@ -15,20 +15,12 @@ public class AuthController {
 
     private final AuthenticationService authService;
 
-    /**
-     * Endpoint 1: Local Account Registration
-     * Passes the entire request map directly down to the profile router
-     */
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody Map<String, String> request) {
-        // 🌟 FIXED: Pass the comprehensive payload map directly to support dynamic data routing
         String token = authService.register(request);
         return ResponseEntity.ok(token);
     }
 
-    /**
-     * Endpoint 2: Local Credential Login
-     */
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@RequestBody Map<String, String> request) {
         Map<String, String> response = authService.login(
@@ -38,9 +30,6 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    /**
-     * Endpoint 3: Google Identity Token Sign-In
-     */
     @PostMapping("/google")
     public ResponseEntity<Map<String, String>> loginWithGoogle(@RequestBody Map<String, String> request) {
         String googleIdToken = request.get("idToken");

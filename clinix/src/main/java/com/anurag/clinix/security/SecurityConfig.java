@@ -73,7 +73,6 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        // 🌟 FIXED: Explicitly use org.springframework.security.core.userdetails.User to completely eliminate name conflicts
         return username -> userRepository.findByEmail(username)
                 .map(user -> org.springframework.security.core.userdetails.User.builder()
                         .username(user.getEmail())

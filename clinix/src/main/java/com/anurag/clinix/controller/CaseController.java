@@ -110,7 +110,7 @@ public class CaseController {
     public void downloadReport(
             @PathVariable Long caseId,
             HttpServletResponse response,
-            java.security.Principal principal // 🌟 Spring Boot injects this automatically!
+            java.security.Principal principal
     ) throws Exception {
 
         // Now principal.getName() will work perfectly without needing a 'request' object

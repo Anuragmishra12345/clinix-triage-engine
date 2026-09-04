@@ -54,15 +54,14 @@ public class JwtService {
             final String extractedEmail = extractEmail(token);
             boolean emailMatches = extractedEmail.equals(userEmail);
 
-            // Let's parse expiration explicitly without hiding errors
             boolean expired = extractClaim(token, Claims::getExpiration).before(new Date());
 
             return (emailMatches && !expired);
         } catch (io.jsonwebtoken.ExpiredJwtException e) {
-            System.out.println("❌ SECURITY VERIFICATION ALERT: Token is explicitly expired!");
+            System.out.println("SECURITY VERIFICATION ALERT: Token is explicitly expired!");
             return false;
         } catch (Exception e) {
-            System.out.println("❌ SECURITY VERIFICATION ALERT: Token validation failed: " + e.getMessage());
+            System.out.println("SECURITY VERIFICATION ALERT: Token validation failed: " + e.getMessage());
             return false;
         }
     }
@@ -71,7 +70,7 @@ public class JwtService {
         try {
             return extractClaim(token, Claims::getExpiration).before(new Date());
         } catch (ExpiredJwtException e) {
-            return true; // Safe fallback interception
+            return true;
         }
     }
 

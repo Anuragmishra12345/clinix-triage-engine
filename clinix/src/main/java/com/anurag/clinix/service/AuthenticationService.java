@@ -34,7 +34,6 @@ public class AuthenticationService {
     @Value("${google.client.id}")
     private String googleClientId;
 
-    // 🌟 DYNAMIC INJECTION: Safely decoupled configuration keys
     @Value("${clinix.security.admin-key}")
     private String adminSignupKey;
 
@@ -51,7 +50,6 @@ public class AuthenticationService {
         UserRole role = UserRole.valueOf(request.get("role").toUpperCase());
         String secretKey = request.get("secretKey");
 
-        // 🌟 1. Structural Access Key Verification Verification Guard (Using Injected Keys)
         if (role == UserRole.ROLE_ADMIN && !adminSignupKey.equals(secretKey)) {
             throw new SecurityException("Access Denied: Invalid Administrative Secret Key.");
         }
@@ -59,7 +57,6 @@ public class AuthenticationService {
             throw new SecurityException("Access Denied: Invalid Medical Practitioner Registration Key.");
         }
 
-        // 2. Persist Identity Authentication Credentials
         User baseUser = User.builder()
                 .fullName(request.get("fullName"))
                 .email(email)
@@ -71,7 +68,6 @@ public class AuthenticationService {
 
         User savedUser = userRepository.save(baseUser);
 
-        // 🌟 3. Route Profile Records to Distinct Schema Targets Dynamically
         if (role == UserRole.ROLE_DOCTOR) {
             DoctorProfile doctorProfile = DoctorProfile.builder()
                     .user(savedUser)
@@ -143,7 +139,6 @@ public class AuthenticationService {
                                 .roles(Collections.singleton(UserRole.ROLE_PATIENT))
                                 .build());
 
-                        // 🌟 Setup default patient profile for Google sign-ins
                         PatientProfile profile = PatientProfile.builder()
                                 .user(newUser)
                                 .age(0)
@@ -170,7 +165,6 @@ public class AuthenticationService {
         String roleName = user.getRoles().iterator().next().name();
         authResponse.put("role", roleName);
 
-        // 🌟 Inject specific department metadata for doctors automatically
         if (UserRole.ROLE_DOCTOR.name().equals(roleName)) {
             doctorProfileRepository.findByUserEmail(user.getEmail())
                     .ifPresent(p -> authResponse.put("department", p.getDepartment()));

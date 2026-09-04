@@ -20,7 +20,6 @@ public class MedicalCaseService {
     private final PatientProfileRepository patientProfileRepository;
     private final EmailService emailService;
 
-    // 🌟 FIXED: Unified into one robust method with guards and audit logging
     @Transactional
     public MedicalCase createCase(String patientEmail, MedicalCase intakeData) {
         User user = userRepository.findByEmail(patientEmail)
@@ -51,7 +50,7 @@ public class MedicalCaseService {
                 .govIdType(intakeData.getGovIdType())
                 .govIdNumber(intakeData.getGovIdNumber())
                 .severityScore(severityScore)
-                .status(CaseState.TRIAGED) // Automatically sets to TRIAGED
+                .status(CaseState.TRIAGED)
                 .createdAt(java.time.LocalDateTime.now())
                 .build();
 
@@ -65,7 +64,6 @@ public class MedicalCaseService {
 
     @Transactional(readOnly = true)
     public List<MedicalCase> getDepartmentQueue(String department) {
-        // 🌟 FIXED: Now fetches both brand new intakes AND deferred cases
         return caseRepository.findByTargetDepartmentAndStatusInOrderBySeverityScoreDesc(
                 department.toUpperCase(),
                 List.of(CaseState.TRIAGED, CaseState.WAITING)
@@ -87,7 +85,6 @@ public class MedicalCaseService {
         DoctorProfile doctorProfile = doctorProfileRepository.findById(docUser.getId())
                 .orElseThrow(() -> new IllegalStateException("Doctor specialization metadata missing."));
 
-        // 🌟 FIXED: Cross-Department Protection Guard Restored
         if (!medicalCase.getTargetDepartment().equalsIgnoreCase(doctorProfile.getDepartment())) {
             throw new SecurityException("Access Denied: You cannot accept cases assigned to other medical departments.");
         }
@@ -113,7 +110,7 @@ public class MedicalCaseService {
         }
 
         medicalCase.setStatus(CaseState.WAITING);
-        medicalCase.setAssignedDoctor(null); // 🌟 FIXED: Clear doctor ownership if deferred back to open queue
+        medicalCase.setAssignedDoctor(null);
 
         MedicalCase updatedCase = caseRepository.save(medicalCase);
         logAuditEvent(actorEmail, "CASE_DEFERRED", "Case #" + caseId + " shifted to open WAITING state.");
@@ -140,7 +137,6 @@ public class MedicalCaseService {
         return updatedCase;
     }
 
-    // 🌟 FIXED: Restored the missing method required by your Controller!
     @Transactional
     public MedicalCase completeCaseWithDetails(Long caseId, String doctorEmail, String clinicalNotes, String prescription) {
         MedicalCase medicalCase = caseRepository.findByIdWithPessimisticLock(caseId)
@@ -202,7 +198,6 @@ public class MedicalCaseService {
 
     @Transactional(readOnly = true)
     public List<MedicalCase> getAllCases() {
-        // Fetches every single case in the database for the Admin global view
         return caseRepository.findAllWithDetails();
     }
 
@@ -211,7 +206,6 @@ public class MedicalCaseService {
         MedicalCase medicalCase = caseRepository.findById(caseId)
                 .orElseThrow(() -> new IllegalArgumentException("Case record not found."));
 
-        // Strict ownership validation check
         boolean isPatientOwner = medicalCase.getPatient().getUser().getEmail().equalsIgnoreCase(currentUserEmail);
         boolean isAssignedDoctor = medicalCase.getAssignedDoctor() != null &&
                 medicalCase.getAssignedDoctor().getUser().getEmail().equalsIgnoreCase(currentUserEmail);

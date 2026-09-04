@@ -87,7 +87,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             filterChain.doFilter(request, response);
 
-        } finally { // 🌟 FIXED: Restored 'finally' keyword to safely release tracking resources
+        } finally {
             ThreadContext.clearAll();
         }
     }

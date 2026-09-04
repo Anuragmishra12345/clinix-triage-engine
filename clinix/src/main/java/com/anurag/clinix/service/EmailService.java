@@ -17,7 +17,7 @@ public class EmailService {
     private JavaMailSender mailSender;
 
     @Autowired
-    private PdfReportService pdfReportService; // 🌟 Inject your PDF service
+    private PdfReportService pdfReportService;
 
     @Async
     public void sendStatusUpdateEmail(String toEmail, MedicalCase medicalCase, String currentStatus) {
@@ -65,7 +65,7 @@ public class EmailService {
 
             helper.setText(htmlContent, true);
 
-            // 🌟 ONLY ATTACH IF COMPLETED
+
             if ("COMPLETED".equalsIgnoreCase(currentStatus)) {
                 ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
                 pdfReportService.generatePdf(medicalCase, outputStream);

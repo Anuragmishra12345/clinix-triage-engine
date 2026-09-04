@@ -24,7 +24,7 @@ public class AuditEvent {
     private LocalDateTime timestamp;
 
     @Column(nullable = false)
-    private String actorUsername; // Safely stores user email string for immutable compliance tracing
+    private String actorUsername;
 
     @Column(nullable = false, length = 50)
     private String action;
@@ -35,7 +35,7 @@ public class AuditEvent {
     @Column(nullable = false)
     private String correlationId;
 
-    @Column(nullable = false, length = 45) // Length 45 cleanly accommodates both IPv4 and IPv6 addresses
+    @Column(nullable = false, length = 45)
     private String clientIp;
 
     @PrePersist

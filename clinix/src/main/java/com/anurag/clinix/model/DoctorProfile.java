@@ -15,12 +15,12 @@ public class DoctorProfile {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @MapsId // 🌟 Crucial: Shares the primary key ID of the parent User entity record
+    @MapsId //  Crucial: Shares the primary key ID of the parent User entity record
     @JoinColumn(name = "user_id")
     private User user;
 
     @Column(nullable = false, length = 50)
-    private String department; // e.g., "CARDIOLOGY", "NEUROLOGY"
+    private String department;
 
     @Column(unique = true, length = 30)
     private String licenseNumber;

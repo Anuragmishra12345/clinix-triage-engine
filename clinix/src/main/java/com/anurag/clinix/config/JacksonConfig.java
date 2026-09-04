@@ -10,7 +10,6 @@ public class JacksonConfig {
     @Bean
     public Hibernate6Module hibernate6Module() {
         Hibernate6Module module = new Hibernate6Module();
-        // Prevents Jackson from forcing lazy loads during JSON translation steps
         module.configure(Hibernate6Module.Feature.FORCE_LAZY_LOADING, false);
         return module;
     }

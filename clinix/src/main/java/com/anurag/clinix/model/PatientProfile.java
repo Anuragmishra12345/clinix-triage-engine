@@ -15,7 +15,7 @@ public class PatientProfile {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @MapsId // 🌟 Shares the primary key ID of the parent User account record
+    @MapsId
     @JoinColumn(name = "user_id")
     private User user;
 
@@ -25,5 +25,5 @@ public class PatientProfile {
     private String emergencyContact;
 
     @Column(unique = true, length = 50)
-    private String identityCardNumber; // For Aadhaar / Gov IDs
+    private String identityCardNumber;
 }
